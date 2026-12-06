@@ -1,182 +1,304 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game Tebak Kata Modern</title>
-    <style>
-        :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --primary: #8b5cf6;
-            --secondary: #3b82f6;
-            --text: #f8fafc;
-            --success: #22c55e;
-            --error: #ef4444;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kado Spesial Buat Kamu 🎁</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-        }
+    body {
+      min-height: 100dvh;
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+    }
 
-        .container {
-            background-color: var(--card-bg);
-            padding: 2rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-            width: 90%;
-            max-width: 500px;
-            text-align: center;
-            transition: all 0.5s ease;
-        }
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      min-height: 360px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.14);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      overflow: hidden;
+    }
 
-        h1 {
-            margin-bottom: 1.5rem;
-            background: linear-gradient(to right, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .gift-icon {
+      font-size: 64px;
+      animation: goyang 1.4s ease-in-out infinite;
+    }
 
-        .question-box {
-            margin-bottom: 1.5rem;
-            font-size: 1.2rem;
-            line-height: 1.5;
-            min-height: 60px;
-        }
+    @keyframes goyang {
+      0%, 100% { transform: rotate(-6deg) scale(1); }
+      50% { transform: rotate(6deg) scale(1.08); }
+    }
 
-        .input-group {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+    h1 {
+      font-size: 20px;
+      color: #2d3436;
+      line-height: 1.4;
+    }
 
-        input[type="text"] {
-            padding: 12px;
-            border-radius: 10px;
-            border: 2px solid #334155;
-            background: #0f172a;
-            color: white;
-            font-size: 1rem;
-            text-align: center;
-            outline: none;
-        }
+    p.sub {
+      font-size: 14px;
+      color: #636e72;
+      line-height: 1.5;
+    }
 
-        button {
-            padding: 12px;
-            border: none;
-            border-radius: 10px;
-            background: linear-gradient(45deg, var(--primary), var(--secondary));
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
+    .arena-tombol {
+      position: relative;
+      width: 100%;
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-        button:hover { transform: translateY(-2px); }
+    #btn-prank {
+      position: relative;
+      background: linear-gradient(135deg, #ff6b6b, #ee5253);
+      color: #ffffff;
+      border: none;
+      border-radius: 50px;
+      padding: 13px 26px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(238, 82, 83, 0.35);
+      transition: left 0.18s ease, top 0.18s ease, transform 0.1s ease;
+      z-index: 5;
+    }
 
-        .result-img {
-            width: 100%;
-            max-width: 300px;
-            border-radius: 15px;
-            margin: 20px 0;
-            border: 4px solid var(--primary);
-            animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
+    #btn-prank:active {
+      transform: scale(0.94);
+    }
 
-        @keyframes pop {
-            0% { transform: scale(0.5); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
+    /* Tampilan Hasil Prank */
+    #layar-hasil {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      animation: muncul 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
 
-        #feedback { margin-top: 1rem; font-weight: bold; height: 20px; }
-        .stats { margin-top: 2rem; font-size: 0.9rem; color: #94a3b8; }
-    </style>
+    @keyframes muncul {
+      from { opacity: 0; transform: scale(0.6) rotate(-5deg); }
+      to { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .frame-foto {
+      width: 220px;
+      height: 220px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 4px solid #ff6b6b;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      background: #f1f2f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .frame-foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .teks-kena {
+      font-size: 19px;
+      font-weight: 800;
+      color: #d63031;
+      line-height: 1.4;
+    }
+
+    .btn-ulang {
+      margin-top: 4px;
+      background: #dfe6e9;
+      color: #2d3436;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Confetti Emoji */
+    .confetti {
+      position: fixed;
+      top: -30px;
+      font-size: 24px;
+      pointer-events: none;
+      animation: jatuh 2.6s linear forwards;
+      z-index: 20;
+    }
+
+    @keyframes jatuh {
+      to {
+        transform: translateY(110dvh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<div class="container" id="game-container">
-    <h1>Tebak Kata 🧩</h1>
-    
-    <div id="quiz-content">
-        <div class="question-box" id="question">Memuat soal...</div>
-        <div class="input-group">
-            <input type="text" id="answer-input" placeholder="Ketik jawaban..." autocomplete="off">
-            <button onclick="checkAnswer()">Kirim Jawaban</button>
-        </div>
-        <div id="feedback"></div>
-        <div class="stats">
-            Soal: <span id="current-pos">1</span>/5 | Skor: <span id="score">0</span>
-        </div>
-    </div>
-</div>
+  <div class="card">
+    <!-- Layar Jebakan Awal -->
+    <div id="layar-awal">
+      <div class="gift-icon" id="ikon-awal">🎁</div>
+      <h1 id="judul-awal">Ada Kejutan Spesial Buat Kamu!</h1>
+      <p class="sub" id="sub-awal">Tekan tombol di bawah buat lihat kembaran artis kamu hari ini ✨</p>
 
-<script>
-    const quizData = [
-        { q: "Aku punya sayap tapi bukan burung, aku punya mesin tapi bukan mobil. Apakah aku?", a: "pesawat" },
-        { q: "Aku selalu ada di depanmu tapi kamu tidak bisa melihatku. Apakah aku?", a: "masa depan" },
-        { q: "Semakin banyak kamu mengambilnya, semakin besar aku jadinya. Apakah aku?", a: "lubang" },
-        { q: "Punya banyak gigi tapi tidak bisa menggigit. Apakah aku?", a: "sisir" },
-        { q: "Kalau sedang tidur dia bangun, kalau sedang bangun dia tidur. Apakah itu?", a: "telapak kaki" }
+      <div class="arena-tombol" id="arena">
+        <button id="btn-prank" onclick="klikTombol()">Buka Kejutan</button>
+      </div>
+    </div>
+
+    <!-- Layar Hasil Prank -->
+    <div id="layar-hasil">
+      <div class="frame-foto" id="wadah-foto"></div>
+      <div class="teks-kena" id="judul-hasil"></div>
+      <p class="sub" id="sub-hasil"></p>
+      <button class="btn-ulang" onclick="resetGame()">Main Lagi 🔄</button>
+    </div>
+  </div>
+
+  <script>
+    /* ========================================================
+       AREA EDIT GAMBAR & TEKS PRANK (UBAH DI SINI)
+       ======================================================== */
+
+    // 1. Ganti dengan nama file gambar kamu yang di-upload ke GitHub
+    //    Contoh: "monyet.jpg" atau "foto1.png"
+    const namaGambar = "monyet.jpg";
+
+    // 2. Teks jebakan sebelum gambar muncul
+    const judulJebakan = "Ada Kejutan Spesial Buat Kamu!";
+    const subJebakan   = "Tekan tombol di bawah buat lihat foto orang paling cakep ✨";
+
+    // 3. Kalimat ledekan tiap kali tombolnya kabur saat diklik
+    const teksKabur = [
+      "Eits, meleset! 😜",
+      "Kurang cepet wlee! 🏃‍♂️",
+      "Sabar, dikit lagi kena...",
+      "Oke serius, klik sekali lagi! 👇"
     ];
 
-    let currentIdx = 0;
-    let score = 0;
+    // 4. Teks saat foto prank muncul
+    const judulPrank = "TADAAA!! Mirip Banget Kan? 🐒🤣";
+    const subPrank   = "Jangan marah ya, cuma bercanda kok ✌️";
 
-    function loadQuestion() {
-        if (currentIdx < quizData.length) {
-            document.getElementById('question').innerText = quizData[currentIdx].q;
-            document.getElementById('answer-input').value = '';
-            document.getElementById('feedback').innerText = '';
-            document.getElementById('current-pos').innerText = currentIdx + 1;
-        } else {
-            showResult();
-        }
+    /* ========================================================
+       AKHIR AREA EDIT
+       ======================================================== */
+
+    document.getElementById("judul-awal").innerText = judulJebakan;
+    document.getElementById("sub-awal").innerText = subJebakan;
+
+    let hitunganKlik = 0;
+    const btn = document.getElementById("btn-prank");
+    const arena = document.getElementById("arena");
+
+    // Efek suara lucu bawaan (tanpa perlu file MP3)
+    function mainkanSuara(frekuensiAwal, frekuensiAkhir, durasi) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(frekuensiAwal, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(frekuensiAkhir, ctx.currentTime + durasi);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + durasi);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + durasi);
+      } catch (e) {}
     }
 
-    function checkAnswer() {
-        const input = document.getElementById('answer-input');
-        const feedback = document.getElementById('feedback');
-        const userAnswer = input.value.toLowerCase().trim();
+    function klikTombol() {
+      if (hitunganKlik < teksKabur.length) {
+        // Tombol kabur ke posisi acak di dalam arena
+        mainkanSuara(300, 650, 0.15);
+        btn.style.position = "absolute";
 
-        if (userAnswer === quizData[currentIdx].a) {
-            score += 20;
-            feedback.innerText = "Benar! 🎉";
-            feedback.style.color = "var(--success)";
-            setTimeout(() => {
-                currentIdx++;
-                document.getElementById('score').innerText = score;
-                loadQuestion();
-            }, 1000);
-        } else {
-            feedback.innerText = "Salah, coba lagi! ❌";
-            feedback.style.color = "var(--error)";
-        }
+        const maxX = arena.clientWidth - btn.offsetWidth;
+        const maxY = arena.clientHeight - btn.offsetHeight;
+        const acakX = Math.max(0, Math.floor(Math.random() * maxX));
+        const acakY = Math.max(0, Math.floor(Math.random() * maxY));
+
+        btn.style.left = acakX + "px";
+        btn.style.top = acakY + "px";
+        btn.innerText = teksKabur[hitunganKlik];
+
+        hitunganKlik++;
+      } else {
+        // Munculkan gambar prank!
+        tampilkanPrank();
+      }
     }
 
-    function showResult() {
-        const container = document.getElementById('game-container');
-        let finalMessage = score === 100 ? "Luar Biasa! Nilai Sempurna! 🏆" : "Bagus! Coba lagi nanti!";
-        
-        container.innerHTML = `
-            <h1>${finalMessage}</h1>
-            <img src="download.jpeg" alt="Monyet Lucu" class="result-img">
-            <p style="font-size: 1.2rem">Skor Akhir: <b>${score}</b></p>
-            <button onclick="location.reload()" style="width: 100%">Main Lagi</button>
-        `;
+    function tampilkanPrank() {
+      mainkanSuara(520, 180, 0.45);
+      document.getElementById("layar-awal").style.display = "none";
+      const hasil = document.getElementById("layar-hasil");
+      hasil.style.display = "flex";
+
+      const wadahFoto = document.getElementById("wadah-foto");
+      wadahFoto.innerHTML = `<img src="${namaGambar}" alt="Prank" onerror="this.parentElement.innerHTML='<span style=font-size:80px>🐒</span>'">`;
+
+      document.getElementById("judul-hasil").innerText = judulPrank;
+      document.getElementById("sub-hasil").innerText = subPrank;
+
+      sebarConfetti();
     }
 
-    loadQuestion();
-    document.getElementById('answer-input').addEventListener("keypress", e => {
-        if (e.key === "Enter") checkAnswer();
-    });
-</script>
+    function sebarConfetti() {
+      const emojiList = ["😂", "🤣", "🐒", "🎉", "😜"];
+      for (let i = 0; i < 22; i++) {
+        setTimeout(() => {
+          const el = document.createElement("div");
+          el.className = "confetti";
+          el.innerText = emojiList[Math.floor(Math.random() * emojiList.length)];
+          el.style.left = Math.random() * 95 + "vw";
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 2700);
+        }, i * 80);
+      }
+    }
 
+    function resetGame() {
+      hitunganKlik = 0;
+      btn.style.position = "relative";
+      btn.style.left = "auto";
+      btn.style.top = "auto";
+      btn.innerText = "Buka Kejutan";
+      document.getElementById("layar-hasil").style.display = "none";
+      document.getElementById("layar-awal").style.display = "block";
+    }
+  </script>
 </body>
 </html>
